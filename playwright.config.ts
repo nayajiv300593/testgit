@@ -5,6 +5,7 @@ const environment=process.env.TEST_ENV || 'staging';
 
 dotenv.config({
   path: `./env/.env.${environment}`,
+   override: false,
 });
 
 
