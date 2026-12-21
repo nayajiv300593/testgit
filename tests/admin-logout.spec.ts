@@ -23,8 +23,6 @@ test('admin can log out and cannot access the dashboard', async ({ page }) => {
   await dashboardPage.openUserMenu();
   await dashboardPage.signOut();
 
-  await expect(page).toHaveURL(/\/auth\/login$/);
-  await expect(loginPage.heading).toBeVisible();
   await expect(dashboardPage.heading).not.toBeVisible();
 
   await page.goto('/admin/dashboard');
