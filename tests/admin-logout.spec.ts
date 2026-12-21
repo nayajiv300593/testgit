@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { DashboardPage } from '../pages/dashboard.page';
 import { LoginPage } from '../pages/login.page';
-
+//dashboard test
 test('admin can log out and cannot access the dashboard', async ({ page }) => {
   const dashboardPage = new DashboardPage(page);
   const loginPage = new LoginPage(page);
