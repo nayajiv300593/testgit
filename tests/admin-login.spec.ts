@@ -17,7 +17,6 @@ test('admin can log in and navigate to the dashboard', async ({ page }) => {
   );
 
 
-
   const dashboardPage = new DashboardPage(page);
   await expect(
     dashboardPage.heading,
