@@ -5,6 +5,7 @@ const environment=process.env.TEST_ENV || 'staging';
 
 dotenv.config({
   path: `./env/.env.${environment}`,
+   override: false,
 });
 
 
@@ -49,7 +50,7 @@ export default defineConfig({
 
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */

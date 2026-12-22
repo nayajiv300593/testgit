@@ -9,4 +9,24 @@ export class DashboardPage {
       exact: true,
     });
   }
+
+  async openUserMenu(): Promise<void> {
+    const mainMenu = this.page.getByRole('menubar', { name: 'Main menu' });
+
+    if (!(await mainMenu.isVisible())) {
+      await this.page
+        .getByRole('button', { name: 'Toggle navigation', exact: true })
+        .click();
+    }
+
+    await mainMenu
+      .getByRole('menuitem')
+      .last()
+      .getByRole('button')
+      .click();
+  }
+
+  async signOut(): Promise<void> {
+    await this.page.getByText('Sign out', { exact: true }).click();
+  }
 }
